@@ -2,195 +2,447 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOOTBALL WOOD27 PRO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOOTBALL WOOD27 PRO 3D</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;color:white;
- background:linear-gradient(180deg,#061523,#071b10);
-}
-button{cursor:pointer;border:0;font-weight:bold}
+body{margin:0;background:#06150e;color:white;font-family:Arial}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px;font-weight:bold}
 #menu{
  min-height:100vh;padding:20px;
- background:linear-gradient(180deg,#071526bb,#06180dcc),
- linear-gradient(135deg,#124c35,#071526);
+ background:linear-gradient(180deg,#071b30,#092b18);
 }
-.header{
- display:flex;justify-content:space-between;align-items:center;
- flex-wrap:wrap;gap:12px;padding:10px;
-}
-.logo{font-size:27px;font-weight:900;color:#ffe34e}
-.logo span{color:#fff}
-.coins{background:#172c3e;padding:12px;border-radius:12px}
-.hero{
- text-align:center;padding:35px 10px 25px;
-}
-.hero h1{font-size:38px;margin:5px;color:#fff}
-.hero p{color:#a8d9bd}
-.modes{
- max-width:950px;margin:auto;
- display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
-}
-.mode{
- min-height:100px;padding:20px;border-radius:16px;
- background:linear-gradient(135deg,#174a32,#102b40);
- border:1px solid #ffffff20;color:white;
- text-align:left;transition:.2s;
-}
-.mode:hover{transform:scale(1.02);background:#24633e}
-.mode strong{font-size:19px;display:block;margin-bottom:7px}
-.mode small{color:#b7d9c4}
-.big{
- grid-column:span 2;background:linear-gradient(135deg,#e5b927,#9c7010);
- color:#07150c;text-align:center;
-}
-.big small{color:#24351c}
-#page{
- display:none;min-height:100vh;padding:20px;
- background:linear-gradient(180deg,#092b1c,#061525);
-}
-.back{
- background:#263d4b;color:white;padding:12px 20px;
- border-radius:10px;margin-bottom:20px;
-}
-.panel{
- max-width:850px;margin:auto;background:#102c20;
- border:1px solid #ffffff22;border-radius:18px;padding:22px;
-}
-.panel h1{color:#ffe34f}
-.list{
- background:#183b2c;padding:14px;margin:10px 0;
- border-radius:12px;
-}
-.action{
- background:#e5c33e;color:#102016;padding:14px;
- border-radius:10px;margin:8px 0;width:100%;
-}
-#match{display:none;min-height:100vh;background:#071b10;padding:10px}
-#field{
- width:100%;max-width:850px;height:65vh;
- display:block;margin:auto;background:#198343;
- border:5px solid white;border-radius:5px;
-}
-.controls{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;margin-top:12px
-}
-.controls button{padding:14px;background:#e6c53d;border-radius:10px}
-@media(max-width:550px){
- .hero h1{font-size:28px}
- .mode{padding:14px;min-height:90px}
- .mode strong{font-size:16px}
+.logo{text-align:center;color:#ffe34c;font-size:28px;font-weight:900}
+.subtitle{text-align:center;margin:10px;color:#b8d8c4}
+.modes{max-width:850px;margin:25px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{background:linear-gradient(135deg,#1b5438,#12344b);color:white;text-align:left;padding:20px;border:1px solid #ffffff20}
+.mode strong{display:block;font-size:18px;margin-bottom:7px}
+.mode small{color:#c2d9cc}
+.main{grid-column:span 2;background:#e7c53c;color:#14230e;text-align:center}
+#game{display:none;position:fixed;inset:0;background:#07150c}
+#game canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;top:10px;left:0;right:0;text-align:center;pointer-events:none}
+#score{font-size:23px;font-weight:bold;background:#071bdbcc;display:inline-block;padding:10px 20px;border-radius:12px}
+#back{position:absolute;top:10px;left:10px;background:#203a48;color:white}
+#controls{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:10px}
+.pad{display:grid;grid-template-columns:repeat(3,55px);gap:5px}
+.pad button{height:52px;background:#ffffffaa;color:#09220f;font-size:20px}
+.actions{display:flex;gap:8px;flex-direction:column}
+.actions button{background:#f4d442;color:#14210c;min-width:85px}
+#message{position:absolute;top:60px;width:100%;text-align:center;font-weight:bold}
+@media(max-width:600px){
+ .logo{font-size:23px}.mode{padding:13px}.mode strong{font-size:15px}
+ .pad{grid-template-columns:repeat(3,45px)}.pad button{height:45px}
 }
 </style>
 </head>
 <body>
 
 <div id="menu">
-
- <div class="header">
-  <div class="logo">⚽ FOOTBALL <span>WOOD27</span></div>
-  <div class="coins">🪙 1 000</div>
- </div>
-
- <div class="hero">
-  <h1>WOOD27 PRO 3D</h1>
-  <p>LE FOOTBALL COMMENCE ICI</p>
- </div>
+ <div class="logo">⚽ FOOTBALL WOOD27 PRO</div>
+ <div class="subtitle">VERSION 4 • 3D FOOTBALL</div>
 
  <div class="modes">
-
-  <button class="mode big" onclick="openMode('carriere')">
-   <strong>🏆 CARRIÈRE</strong>
-   <small>Construis ton histoire et remporte des trophées</small>
-  </button>
-
-  <button class="mode" onclick="startMatch()">
+  <button class="mode main" onclick="startGame()">
    <strong>⚽ MATCH AMICAL</strong>
-   <small>Joue un match libre</small>
+   <small>Jouer maintenant</small>
   </button>
 
-  <button class="mode" onclick="openMode('training')">
-   <strong>🎯 ENTRAÎNEMENT</strong>
-   <small>Améliore tes compétences</small>
+  <button class="mode" onclick="modePage('🏆 CARRIÈRE')">
+   <strong>🏆 CARRIÈRE</strong><small>Championnat</small>
   </button>
-
-  <button class="mode" onclick="openMode('scenario')">
-   <strong>🎬 SCÉNARIO</strong>
-   <small>Joue des situations spéciales</small>
+  <button class="mode" onclick="modePage('🎯 ENTRAÎNEMENT')">
+   <strong>🎯 ENTRAÎNEMENT</strong><small>Apprendre à jouer</small>
   </button>
-
-  <button class="mode" onclick="openMode('team')">
-   <strong>👥 ÉQUIPE</strong>
-   <small>Formations et joueurs</small>
+  <button class="mode" onclick="modePage('🎬 SCÉNARIO')">
+   <strong>🎬 SCÉNARIO</strong><small>Situations de match</small>
   </button>
-
-  <button class="mode" onclick="openMode('transfer')">
-   <strong>🔄 TRANSFERT</strong>
-   <small>Recrute de nouveaux joueurs</small>
+  <button class="mode" onclick="modePage('👥 ÉQUIPE')">
+   <strong>👥 ÉQUIPE</strong><small>Formation et joueurs</small>
   </button>
-
-  <button class="mode" onclick="openMode('club')">
-   <strong>🏟️ CLUB</strong>
-   <small>Gestion de ton club</small>
+  <button class="mode" onclick="modePage('🔄 TRANSFERT')">
+   <strong>🔄 TRANSFERT</strong><small>Recrutement</small>
   </button>
-
-  <button class="mode" onclick="openMode('challenge')">
-   <strong>🔥 DÉFI</strong>
-   <small>Réussis des missions</small>
+  <button class="mode" onclick="modePage('🏟️ CLUB')">
+   <strong>🏟️ CLUB</strong><small>Gestion du club</small>
   </button>
-
+  <button class="mode" onclick="modePage('🔥 DÉFI')">
+   <strong>🔥 DÉFI</strong><small>Missions</small>
+  </button>
  </div>
 </div>
 
-<div id="page">
- <button class="back" onclick="backMenu()">⬅ RETOUR</button>
- <div class="panel" id="content"></div>
-</div>
-
-<div id="match">
- <button class="back" onclick="backMenu()">⬅ MENU</button>
- <h2 style="text-align:center">⚽ MATCH AMICAL</h2>
- <div style="text-align:center;font-size:24px" id="score">WOOD27 0 - 0 ADVERSAIRE</div>
- <canvas id="field" width="850" height="550"></canvas>
- <div class="controls">
-  <button onclick="move(0,-1)">⬆️</button>
-  <button onclick="move(-1,0)">⬅️</button>
-  <button onclick="move(0,1)">⬇️</button>
-  <button onclick="move(1,0)">➡️</button>
-  <button onclick="shoot()">⚽ TIR</button>
+<div id="game">
+ <button id="back" onclick="backMenu()">⬅ MENU</button>
+ <div id="hud">
+  <div id="score">WOOD27 0 - 0 ADVERSAIRE</div>
+  <div id="message">MATCH AMICAL</div>
  </div>
- <p style="text-align:center">Utilise les flèches du clavier ou les boutons.</p>
+
+ <div id="controls">
+  <div class="pad">
+   <div></div><button onpointerdown="press('up')" onpointerup="release()" onpointerleave="release()">⬆</button><div></div>
+   <button onpointerdown="press('left')" onpointerup="release()" onpointerleave="release()">⬅</button>
+   <button onpointerdown="press('down')" onpointerup="release()" onpointerleave="release()">⬇</button>
+   <button onpointerdown="press('right')" onpointerup="release()" onpointerleave="release()">➡</button>
+  </div>
+  <div class="actions">
+   <button onpointerdown="shoot()">⚽ TIR</button>
+   <button onpointerdown="passBall()">➤ PASSE</button>
+   <button onpointerdown="sprint=true" onpointerup="sprint=false" onpointerleave="sprint=false">🏃 SPRINT</button>
+  </div>
+ </div>
 </div>
 
+<div id="other" style="display:none;padding:25px">
+ <button onclick="backMenu()">⬅ RETOUR</button>
+ <h1 id="otherTitle"></h1>
+ <p>Ce mode sera développé dans les prochaines versions de FOOTBALL WOOD27.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const menu=document.getElementById("menu");
-const page=document.getElementById("page");
-const match=document.getElementById("match");
-const content=document.getElementById("content");
+let scene,camera,renderer;
+let player,ball,keeper;
+let teammates=[],enemies=[];
+let keys={},direction={x:0,z:-1};
+let score1=0,score2=0;
+let sprint=false,playing=false;
+let ballVelocity=new THREE.Vector3();
+let clock=new THREE.Clock();
 
-function backMenu(){
- menu.style.display="block";
- page.style.display="none";
- match.style.display="none";
+function modePage(name){
+ document.getElementById("menu").style.display="none";
+ document.getElementById("other").style.display="block";
+ document.getElementById("otherTitle").textContent=name;
 }
 
-function openMode(mode){
- menu.style.display="none";
- match.style.display="none";
- page.style.display="block";
+function backMenu(){
+ playing=false;
+ document.getElementById("game").style.display="none";
+ document.getElementById("other").style.display="none";
+ document.getElementById("menu").style.display="block";
+}
 
- const data={
- carriere:{
- title:"🏆 MODE CARRIÈRE",
- text:"Commence ta carrière de football.",
- items:["Nouvelle carrière","Mon championnat","Mes trophées"]
- },
- training:{
- title:"🎯 ENTRAÎNEMENT",
- text:"Apprends à jouer et améliore tes techniques.",
- items:["Exercice de tir","Exercice de passes","Dribble","Gardien"]
- },
- scenario:{
- title:"🎬 SCÉNARIOS
+function startGame(){
+ document.getElementById("menu").style.display="none";
+ document.getElementById("other").style.display="none";
+ document.getElementById("game").style.display="block";
+
+ score1=0;score2=0;
+ updateScore();
+
+ if(!renderer)init3D();
+ resetMatch();
+ playing=true;
+ clock.start();
+ animate();
+}
+
+function init3D(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x87ceeb);
+ scene.fog=new THREE.Fog(0x87ceeb,100,240);
+
+ camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,500);
+ camera.position.set(0,48,55);
+
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ document.getElementById("game").appendChild(renderer.domElement);
+
+ const sun=new THREE.DirectionalLight(0xffffff,1.2);
+ sun.position.set(-30,70,40);
+ sun.castShadow=true;
+ scene.add(sun);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x35633d,1.5));
+
+ createField();
+ createGoal(0,-51);
+ createGoal(0,51);
+
+ window.addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+ });
+}
+
+function createField(){
+ const ground=new THREE.Mesh(
+  new THREE.PlaneGeometry(110,110),
+  new THREE.MeshStandardMaterial({color:0x167a36})
+ );
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-.1;
+ ground.receiveShadow=true;
+ scene.add(ground);
+
+ for(let i=0;i<10;i++){
+  const stripe=new THREE.Mesh(
+   new THREE.PlaneGeometry(11,100),
+   new THREE.MeshBasicMaterial({color:i%2?0x19843c:0x209449})
+  );
+  stripe.rotation.x=-Math.PI/2;
+  stripe.position.set(-49.5+i*11,0,0);
+  scene.add(stripe);
+ }
+
+ const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
+ function line(x,z,w,d){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),lineMat);
+  m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);scene.add(m);
+ }
+ line(0,0,100,.15);
+ line(0,-50,100,.3);line(0,50,100,.3);
+ line(-50,0,.3,100);line(50,0,.3,100);
+
+ const circle=new THREE.Mesh(
+  new THREE.RingGeometry(9.9,10.1,64),
+  lineMat
+ );
+ circle.rotation.x=-Math.PI/2;
+ circle.position.y=.04;
+ scene.add(circle);
+
+ line(0,-37,40,.15);line(0,-20,40,.15);
+ line(-20,-28.5,.15,17);line(20,-28.5,.15,17);
+ line(0,37,40,.15);line(0,20,40,.15);
+ line(-20,28.5,.15,17);line(20,28.5,.15,17);
+
+ // stadium stands
+ for(let side of [-1,1]){
+  const stand=new THREE.Mesh(
+   new THREE.BoxGeometry(15,8,100),
+   new THREE.MeshStandardMaterial({color:0x334b64})
+  );
+  stand.position.set(side*59,4,0);
+  scene.add(stand);
+ }
+}
+
+function createGoal(x,z){
+ const white=new THREE.MeshStandardMaterial({color:0xffffff});
+ function post(px,py,pz,sx,sy,sz){
+  let m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),white);
+  m.position.set(px,py,pz);scene.add(m);
+ }
+ post(x-7,3,z, .4,6,.4);
+ post(x+7,3,z, .4,6,.4);
+ post(x,6,z,14,.4,.4);
+}
+
+function createPlayer(color,number){
+ const group=new THREE.Group();
+ const mat=new THREE.MeshStandardMaterial({color});
+ const skin=new THREE.MeshStandardMaterial({color:0xc58c65});
+ const dark=new THREE.MeshStandardMaterial({color:0x18202b});
+
+ // corps
+ let body=new THREE.Mesh(new THREE.CylinderGeometry(1,1.25,3,12),mat);
+ body.position.y=3.3;group.add(body);
+
+ // tête
+ let head=new THREE.Mesh(new THREE.SphereGeometry(.8,16,12),skin);
+ head.position.y=5.5;group.add(head);
+
+ // cheveux
+ let hair=new THREE.Mesh(new THREE.SphereGeometry(.83,12,8),dark);
+ hair.scale.y=.4;hair.position.y=6.05;group.add(hair);
+
+ // bras
+ for(let side of [-1,1]){
+  let arm=new THREE.Mesh(new THREE.CylinderGeometry(.25,.3,2,8),skin);
+  arm.position.set(side*1.3,3.3,0);
+  arm.rotation.z=side*.25;group.add(arm);
+ }
+
+ // jambes
+ for(let side of [-1,1]){
+  let leg=new THREE.Mesh(new THREE.CylinderGeometry(.35,.25,2,8),dark);
+  leg.position.set(side*.5,1.2,0);group.add(leg);
+  let shoe=new THREE.Mesh(new THREE.BoxGeometry(.7,.35,1),dark);
+  shoe.position.set(side*.5,.3,-.2);group.add(shoe);
+ }
+
+ group.userData.number=number;
+ scene.add(group);
+ return group;
+}
+
+function createBall(){
+ const b=new THREE.Mesh(
+  new THREE.SphereGeometry(.65,20,16),
+  new THREE.MeshStandardMaterial({color:0xffffff})
+ );
+ b.position.y=.65;scene.add(b);
+ return b;
+}
+
+function resetMatch(){
+ teammates.forEach(p=>scene.remove(p));
+ enemies.forEach(p=>scene.remove(p));
+ if(player)scene.remove(player);
+ if(ball)scene.remove(ball);
+ if(keeper)scene.remove(keeper);
+
+ teammates=[];enemies=[];
+ player=createPlayer(0x1767ff,10);
+ player.position.set(0,0,28);
+
+ for(let i=0;i<4;i++){
+  let p=createPlayer(0x1767ff,i+2);
+  p.position.set((i-1.5)*13,0,18-i*8);
+  teammates.push(p);
+ }
+
+ for(let i=0;i<5;i++){
+  let p=createPlayer(0xff3333,i+1);
+  p.position.set((i-2)*15,0,-10-i*5);
+  enemies.push(p);
+ }
+
+ keeper=createPlayer(0xffdd22,1);
+ keeper.position.set(0,0,-46);
+
+ ball=createBall();
+ ball.position.set(0,.65,25);
+ ballVelocity.set(0,0,0);
+ direction={x:0,z:-1};
+}
+
+function updateScore(){
+ document.getElementById("score").textContent=
+ "WOOD27 "+score1+" - "+score2+" ADVERSAIRE";
+}
+
+function press(k){keys[k]=true}
+function release(){keys={}}
+
+document.addEventListener("keydown",e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key===" ")shoot();
+});
+document.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+
+function movePlayer(dt){
+ let dx=0,dz=0;
+ if(keys["arrowup"]||keys["w"]||keys["up"])dz=-1;
+ if(keys["arrowdown"]||keys["s"]||keys["down"])dz=1;
+ if(keys["arrowleft"]||keys["a"]||keys["left"])dx=-1;
+ if(keys["arrowright"]||keys["d"]||keys["right"])dx=1;
+
+ const speed=sprint?24:15;
+ if(dx||dz){
+  let len=Math.hypot(dx,dz);
+  dx/=len;dz/=len;
+  player.position.x+=dx*speed*dt;
+  player.position.z+=dz*speed*dt;
+  direction={x:dx,z:dz};
+  player.rotation.y=Math.atan2(dx,dz);
+ }
+
+ player.position.x=Math.max(-47,Math.min(47,player.position.x));
+ player.position.z=Math.max(-47,Math.min(47,player.position.z));
+
+ // ballon près du joueur
+ const distance=player.position.distanceTo(ball.position);
+ if(distance<3.2 && ballVelocity.length()<1){
+  ball.position.x=player.position.x+direction.x*2;
+  ball.position.z=player.position.z+direction.z*2;
+ }
+}
+
+function shoot(){
+ if(!playing)return;
+ if(player.position.distanceTo(ball.position)<5){
+  ballVelocity.set(direction.x*30,5,direction.z*30);
+  document.getElementById("message").textContent="TIR !";
+ }
+}
+
+function passBall(){
+ if(!playing)return;
+ if(player.position.distanceTo(ball.position)<5){
+  ballVelocity.set(direction.x*18,2,direction.z*18);
+  document.getElementById("message").textContent="PASSE !";
+ }
+}
+
+function updateBall(dt){
+ ball.position.addScaledVector(ballVelocity,dt);
+ ballVelocity.y-=12*dt;
+ if(ball.position.y<.65){
+  ball.position.y=.65;ballVelocity.y=0;
+ }
+ ballVelocity.multiplyScalar(.985);
+
+ if(ball.position.x>48||ball.position.x<-48)ballVelocity.x*=-.7;
+
+ // but
+ if(ball.position.z<-49 && Math.abs(ball.position.x)<7){
+  score1++;updateScore();resetBall();
+  document.getElementById("message").textContent="⚽ BUT !";
+ }
+ if(ball.position.z>49 && Math.abs(ball.position.x)<7){
+  score2++;updateScore();resetBall();
+  document.getElementById("message").textContent="BUT ADVERSAIRE";
+ }
+ if(ball.position.z>50||ball.position.z<-50){
+  ball.position.z=Math.max(-48,Math.min(48,ball.position.z));
+  ballVelocity.z*=-.6;
+ }
+}
+
+function resetBall(){
+ ball.position.set(0,.65,0);
+ ballVelocity.set(0,0,0);
+ player.position.set(0,0,25);
+}
+
+function updateAI(dt){
+ enemies.forEach((e,i)=>{
+  let target=ball.position;
+  let dx=target.x-e.position.x;
+  let dz=target.z-e.position.z;
+  let d=Math.hypot(dx,dz);
+  if(d>2){
+   e.position.x+=dx/d*8*dt;
+   e.position.z+=dz/d*8*dt;
+  }
+  e.position.x=Math.max(-45,Math.min(45,e.position.x));
+  e.position.z=Math.max(-45,Math.min(45,e.position.z));
+  if(d<2.5){
+   ballVelocity.z=12;
+   ballVelocity.x=(Math.random()-.5)*10;
+  }
+ });
+
+ // gardien suit le ballon
+ keeper.position.x+=(ball.position.x-keeper.position.x)*dt*2;
+ keeper.position.x=Math.max(-6,Math.min(6,keeper.position.x));
+ keeper.position.z=-46;
+}
+
+function animate(){
+ if(!playing)return;
+ requestAnimationFrame(animate);
+ let dt=Math.min(clock.getDelta(),.04);
+ movePlayer(dt);
+ updateAI(dt);
+ updateBall(dt);
+
+ // caméra suit le joueur
+ camera.position.x=player.position.x*.5;
+ camera.position.z=player.position.z+48;
+ camera.position.y=43;
+ camera.lookAt(player.position.x,0,player.position.z-8);
+
+ renderer.render(scene,camera);
+}
+</script>
+</body>
+</html>
