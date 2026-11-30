@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTBALL WOOD27</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #111;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#menu {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(#0008, #000c),
+                url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+h1 {
+    font-size: 45px;
+    color: #00ff88;
+    text-shadow: 0 0 20px green;
+    text-align: center;
+}
+
+button {
+    background: #00cc66;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#score {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0009;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 25px;
+    z-index: 2;
+}
+
+#controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2;
+}
+
+#joystick {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #ffffff33;
+    border: 2px solid white;
+    z-index: 3;
+}
+
+#stick {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #00ff88;
+    position: absolute;
+    left: 35px;
+    top: 35px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+    <h1>⚽ FOOTBALL WOOD27</h1>
+    <p>LE FOOTBALL. TA LÉGENDE.</p>
+    <button onclick="startGame()">JOUER</button>
+</div>
+
+<div id="score">WOOD27 0 - 0 ADVERSAIRE</div>
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<div id="controls">
+    <button onclick="shoot()">TIR ⚽</button>
+    <button onclick="passBall()">PASSE</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+let scene, camera, renderer;
+let player, ball;
+let keys = {};
+let playing = false;
+let score = 0;
+
+function startGame() {
+    document.getElementById("menu").style.display = "none";
+    playing = true;
+    init();
+}
+
+function init() {
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+
+    camera = new THREE.PerspectiveCamera(
+        70,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+    );
+
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    const light = new THREE.HemisphereLight(0xffffff, 0x225522, 2);
+    scene.add(light);
+
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(10, 20, 10);
+    scene.add(sun);
+
+    // Terrain
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(100, 60),
+        new THREE.MeshStandardMaterial({ color: 0x168a38 })
+    );
+
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    // Lignes du terrain
+    const lineMaterial = new THREE.MeshBasicMaterial({ color: "white" });
+
+    function line(x, z, w, h) {
+        let m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            lineMaterial
+        );
+        m.rotation.x = -Math.PI / 2;
+        m.position.set(x, 0.03, z);
+        scene.add(m);
+    }
+
+    line(0, 0, 0.15, 50);
+    line(0, -25, 100, 0.15);
+    line(0, 25, 100, 0.15);
+    line(-50, 0, 0.15, 50);
+    line(50, 0, 0.15, 50);
+    line(0, 0, 30, 0.15);
+
+    // Joueur
+    player = new THREE.Group();
+
+    const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.5, 0.6, 1.8, 16),
+        new THREE.MeshStandardMaterial({ color: 0x0066ff })
+    );
+
+    body.position.y = 1;
+    player.add(body);
+
+    const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.4, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xffcc99 })
+    );
+
+    head.position.y = 2.1;
+    player.add(head);
+
+    player.position.set(0, 0, 5);
+    scene.add(player);
+
+    // Ballon
+    ball = new THREE.Mesh(
+        new THREE.SphereGeometry(0.35, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xffffff })
+    );
+
+    ball.position.set(0, 0.35, 3);
+    scene.add(ball);
+
+    // Adversaires
+    for (let i = 0; i < 5; i++) {
+        let enemy = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.5, 0.6, 1.8, 16),
+            new THREE.MeshStandardMaterial({ color: 0xff2222 })
+        );
+
+        enemy.position.set(
+            Math.random() * 30 - 15,
+            0.9,
+            -Math.random() * 20
+        );
+
+        scene.add(enemy);
+    }
+
+    animate();
+}
+
+function shoot() {
+    if (!playing) return;
+
+    ball.position.z -= 4;
+    ball.position.y += 1;
+}
+
+function passBall() {
+    if (!playing) return;
+
+    ball.position.x += 2;
+    ball.position.z -= 2;
+}
+
+document.addEventListener("keydown", e => {
+    keys[e.key.toLowerCase()] = true;
+});
+
+document.addEventListener("keyup", e => {
+    keys[e.key.toLowerCase()] = false;
+});
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    if (playing) {
+
+        if (keys["z"] || keys["arrowup"])
+            player.position.z -= 0.15;
+
+        if (keys["s"] || keys["arrowdown"])
+            player.position.z += 0.15;
+
+        if (keys["q"] || keys["arrowleft"])
+            player.position.x -= 0.15;
+
+        if (keys["d"] || keys["arrowright"])
+            player.position.x += 0.15;
+
+        camera.position.set(
+            player.position.x,
+            8,
+            player.position.z + 12
+        );
+
+        camera.lookAt(
+            player.position.x,
+            0,
+            player.position.z - 5
+        );
+    }
+
+    renderer.render(scene, camera);
+}
+
+window.addEventListener("resize", () => {
+    if (!camera || !renderer) return;
+
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+</script>
+</body>
+</html>
