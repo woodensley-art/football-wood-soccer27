@@ -1,158 +1,196 @@
- scenario:{
- title:"🎬 SCÉNARIOS",
- text:"Relève des défis de match.",
- items:["Marquer un but","Remonter au score","Gagner à la dernière minute"]
- },
- team:{
- title:"👥 MON ÉQUIPE",
- text:"Prépare ton équipe.",
- items:["Formation 4-3-3","Formation 4-4-2","Formation 3-5-2","Composition"]
- },
- transfer:{
- title:"🔄 TRANSFERT",
- text:"Recrute des joueurs.",
- items:["Attaquants","Milieux","Défenseurs","Gardiens"]
- },
- club:{
- title:"🏟️ MON CLUB",
- text:"Gère ton club.",
- items:["Nom du club","Stade","Maillot","Logo"]
- },
- challenge:{
- title:"🔥 DÉFIS",
- text:"Complète les missions.",
- items:["Marquer 3 buts","Gagner un match","Faire 5 passes"]
- }
- };
-
- const m=data[mode];
- content.innerHTML=`
- <h1>${m.title}</h1>
- <p>${m.text}</p>
- ${m.items.map(x=>`<div class="list">⚽ ${x}</div>`).join("")}
- <button class="action" onclick="alert('Ce mode sera développé dans la prochaine version !')">
- JOUER / CONTINUER
- </button>
- `;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTBALL WOOD27 PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(180deg,#061523,#071b10);
 }
+button{cursor:pointer;border:0;font-weight:bold}
+#menu{
+ min-height:100vh;padding:20px;
+ background:linear-gradient(180deg,#071526bb,#06180dcc),
+ linear-gradient(135deg,#124c35,#071526);
+}
+.header{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px;padding:10px;
+}
+.logo{font-size:27px;font-weight:900;color:#ffe34e}
+.logo span{color:#fff}
+.coins{background:#172c3e;padding:12px;border-radius:12px}
+.hero{
+ text-align:center;padding:35px 10px 25px;
+}
+.hero h1{font-size:38px;margin:5px;color:#fff}
+.hero p{color:#a8d9bd}
+.modes{
+ max-width:950px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.mode{
+ min-height:100px;padding:20px;border-radius:16px;
+ background:linear-gradient(135deg,#174a32,#102b40);
+ border:1px solid #ffffff20;color:white;
+ text-align:left;transition:.2s;
+}
+.mode:hover{transform:scale(1.02);background:#24633e}
+.mode strong{font-size:19px;display:block;margin-bottom:7px}
+.mode small{color:#b7d9c4}
+.big{
+ grid-column:span 2;background:linear-gradient(135deg,#e5b927,#9c7010);
+ color:#07150c;text-align:center;
+}
+.big small{color:#24351c}
+#page{
+ display:none;min-height:100vh;padding:20px;
+ background:linear-gradient(180deg,#092b1c,#061525);
+}
+.back{
+ background:#263d4b;color:white;padding:12px 20px;
+ border-radius:10px;margin-bottom:20px;
+}
+.panel{
+ max-width:850px;margin:auto;background:#102c20;
+ border:1px solid #ffffff22;border-radius:18px;padding:22px;
+}
+.panel h1{color:#ffe34f}
+.list{
+ background:#183b2c;padding:14px;margin:10px 0;
+ border-radius:12px;
+}
+.action{
+ background:#e5c33e;color:#102016;padding:14px;
+ border-radius:10px;margin:8px 0;width:100%;
+}
+#match{display:none;min-height:100vh;background:#071b10;padding:10px}
+#field{
+ width:100%;max-width:850px;height:65vh;
+ display:block;margin:auto;background:#198343;
+ border:5px solid white;border-radius:5px;
+}
+.controls{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-top:12px
+}
+.controls button{padding:14px;background:#e6c53d;border-radius:10px}
+@media(max-width:550px){
+ .hero h1{font-size:28px}
+ .mode{padding:14px;min-height:90px}
+ .mode strong{font-size:16px}
+}
+</style>
+</head>
+<body>
 
-const canvas=document.getElementById("field");
-const ctx=canvas.getContext("2d");
+<div id="menu">
 
-let player={x:420,y:420};
-let ball={x:420,y:380};
-let enemy={x:420,y:140};
-let goals=0;
+ <div class="header">
+  <div class="logo">⚽ FOOTBALL <span>WOOD27</span></div>
+  <div class="coins">🪙 1 000</div>
+ </div>
 
-function startMatch(){
- menu.style.display="none";
+ <div class="hero">
+  <h1>WOOD27 PRO 3D</h1>
+  <p>LE FOOTBALL COMMENCE ICI</p>
+ </div>
+
+ <div class="modes">
+
+  <button class="mode big" onclick="openMode('carriere')">
+   <strong>🏆 CARRIÈRE</strong>
+   <small>Construis ton histoire et remporte des trophées</small>
+  </button>
+
+  <button class="mode" onclick="startMatch()">
+   <strong>⚽ MATCH AMICAL</strong>
+   <small>Joue un match libre</small>
+  </button>
+
+  <button class="mode" onclick="openMode('training')">
+   <strong>🎯 ENTRAÎNEMENT</strong>
+   <small>Améliore tes compétences</small>
+  </button>
+
+  <button class="mode" onclick="openMode('scenario')">
+   <strong>🎬 SCÉNARIO</strong>
+   <small>Joue des situations spéciales</small>
+  </button>
+
+  <button class="mode" onclick="openMode('team')">
+   <strong>👥 ÉQUIPE</strong>
+   <small>Formations et joueurs</small>
+  </button>
+
+  <button class="mode" onclick="openMode('transfer')">
+   <strong>🔄 TRANSFERT</strong>
+   <small>Recrute de nouveaux joueurs</small>
+  </button>
+
+  <button class="mode" onclick="openMode('club')">
+   <strong>🏟️ CLUB</strong>
+   <small>Gestion de ton club</small>
+  </button>
+
+  <button class="mode" onclick="openMode('challenge')">
+   <strong>🔥 DÉFI</strong>
+   <small>Réussis des missions</small>
+  </button>
+
+ </div>
+</div>
+
+<div id="page">
+ <button class="back" onclick="backMenu()">⬅ RETOUR</button>
+ <div class="panel" id="content"></div>
+</div>
+
+<div id="match">
+ <button class="back" onclick="backMenu()">⬅ MENU</button>
+ <h2 style="text-align:center">⚽ MATCH AMICAL</h2>
+ <div style="text-align:center;font-size:24px" id="score">WOOD27 0 - 0 ADVERSAIRE</div>
+ <canvas id="field" width="850" height="550"></canvas>
+ <div class="controls">
+  <button onclick="move(0,-1)">⬆️</button>
+  <button onclick="move(-1,0)">⬅️</button>
+  <button onclick="move(0,1)">⬇️</button>
+  <button onclick="move(1,0)">➡️</button>
+  <button onclick="shoot()">⚽ TIR</button>
+ </div>
+ <p style="text-align:center">Utilise les flèches du clavier ou les boutons.</p>
+</div>
+
+<script>
+const menu=document.getElementById("menu");
+const page=document.getElementById("page");
+const match=document.getElementById("match");
+const content=document.getElementById("content");
+
+function backMenu(){
+ menu.style.display="block";
  page.style.display="none";
- match.style.display="block";
- player={x:420,y:420};
- ball={x:420,y:380};
- enemy={x:420,y:140};
- goals=0;
- draw();
+ match.style.display="none";
 }
 
-function draw(){
- ctx.clearRect(0,0,850,550);
+function openMode(mode){
+ menu.style.display="none";
+ match.style.display="none";
+ page.style.display="block";
 
- // terrain
- ctx.fillStyle="#168341";
- ctx.fillRect(0,0,850,550);
-
- for(let i=0;i<8;i++){
-  if(i%2===0){
-   ctx.fillStyle="#20944b";
-   ctx.fillRect(i*106,0,106,550);
-  }
- }
-
- // lignes
- ctx.strokeStyle="white";
- ctx.lineWidth=4;
- ctx.strokeRect(15,15,820,520);
- ctx.beginPath();
- ctx.moveTo(425,15);
- ctx.lineTo(425,535);
- ctx.stroke();
- ctx.beginPath();
- ctx.arc(425,275,70,0,Math.PI*2);
- ctx.stroke();
-
- // cages
- ctx.strokeRect(300,15,250,60);
- ctx.strokeRect(300,475,250,60);
-
- // joueurs
- circle(player.x,player.y,18,"#247bff");
- circle(enemy.x,enemy.y,18,"#ff3333");
-
- // ballon
- circle(ball.x,ball.y,10,"white");
- ctx.strokeStyle="#111";
- ctx.lineWidth=2;
- ctx.beginPath();
- ctx.arc(ball.x,ball.y,5,0,Math.PI*2);
- ctx.stroke();
-
- ctx.fillStyle="white";
- ctx.font="bold 18px Arial";
- ctx.fillText("WOOD27",player.x-30,player.y+35);
- ctx.fillText("ADVERSAIRE",enemy.x-50,enemy.y+35);
-}
-
-function circle(x,y,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.arc(x,y,r,0,Math.PI*2);
- ctx.fill();
- ctx.strokeStyle="white";
- ctx.lineWidth=2;
- ctx.stroke();
-}
-
-function move(dx,dy){
- player.x=Math.max(30,Math.min(820,player.x+dx*20));
- player.y=Math.max(30,Math.min(520,player.y+dy*20));
-
- if(Math.hypot(player.x-ball.x,player.y-ball.y)<45){
-  ball.x=player.x+dx*25;
-  ball.y=player.y+dy*25;
- }
-
- draw();
-}
-
-function shoot(){
- ball.y-=80;
-
- if(ball.y<35){
-  goals++;
-  document.getElementById("score").textContent=
-  "WOOD27 "+goals+" - 0 ADVERSAIRE";
-  ball={x:420,y:380};
-  player={x:420,y:420};
- }
-
- draw();
-}
-
-document.addEventListener("keydown",e=>{
- if(match.style.display==="block"){
-  if(e.key==="ArrowUp"||e.key==="w")move(0,-1);
-  if(e.key==="ArrowDown"||e.key==="s")move(0,1);
-  if(e.key==="ArrowLeft"||e.key==="a")move(-1,0);
-  if(e.key==="ArrowRight"||e.key==="d")move(1,0);
-  if(e.key===" "){
-   e.preventDefault();
-   shoot();
-  }
- }
-});
-
-draw();
-</script>
-</body>
-</html>
+ const data={
+ carriere:{
+ title:"🏆 MODE CARRIÈRE",
+ text:"Commence ta carrière de football.",
+ items:["Nouvelle carrière","Mon championnat","Mes trophées"]
+ },
+ training:{
+ title:"🎯 ENTRAÎNEMENT",
+ text:"Apprends à jouer et améliore tes techniques.",
+ items:["Exercice de tir","Exercice de passes","Dribble","Gardien"]
+ },
+ scenario:{
+ title:"🎬 SCÉNARIOS
