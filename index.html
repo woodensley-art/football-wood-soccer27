@@ -4,7 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>FOOTBALL WOOD SOCCER27</title>
+.newMenu{
+  background:
+    radial-gradient(circle at top,#255c9a,#081b38 60%,#061226);
+  padding:0!important;
+  text-align:left!important;
+  color:white;
+}
 
+.topBar{
+  height:65px;
+  background:linear-gradient(#274d83,#102443);
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:8px;
+  padding:6px;
+}
+
+.topBar button{
+  padding:9px;
+  background:#254a7d;
+}
+
+.coins{
+  background:#148bc8;
+  padding:10px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.profile{
+  font-weight:bold;
+  padding:10px;
+}
+
+.menuGrid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:220px 220px 200px;
+  gap:12px;
+  padding:15px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  padding:0;
+  text-align:left;
+  border:3px solid #91b7da;
+  border-radius:6px;
+  background:linear-gradient(135deg,#23619a,#477fa8);
+  color:white;
+}
+
+.card h2{
+  font-size:clamp(15px,2vw,26px);
+  padding:8px;
+  background:#174a83;
+}
+
+.card p{
+  padding:5px;
+}
+
+.card footer{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:#164b79;
+  padding:8px;
+  text-align:center;
+  font-size:12px;
+}
+
+.career{background:linear-gradient(135deg,#3984b2,#153e70)}
+.career h2{background:#cf1726}
+
+.scenario{background:linear-gradient(135deg,#00b5ed,#0873bc)}
+.scenario h2{background:#008bd0}
+
+.draft{background:linear-gradient(135deg,#ba641d,#663515)}
+.draft h2{background:#a64b17}
+
+.live{background:linear-gradient(135deg,#08a5ed,#1763bb)}
+.live h2{background:#0075d4}
+
+.league{background:linear-gradient(135deg,#00b9e8,#0083c9)}
+.league h2{background:#0088ca}
+
+.events{background:linear-gradient(135deg,#a21bba,#61118e)}
+.events h2{background:#8916a8}
+
+.challenges{background:linear-gradient(135deg,#172f60,#34548a)}
+.team{background:linear-gradient(135deg,#10234c,#2a4a79)}
+.transfers{background:linear-gradient(135deg,#04b5d6,#0874aa)}
+.club{background:linear-gradient(135deg,#203d69,#101f43)}
+
+.cardContent{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:12px;
+}
+
+.bigLogo{
+  font-size:45px;
+  font-weight:900;
+  text-align:center;
+  background:#0860a8;
+  padding:10px;
+  border-radius:10px;
+}
+
+.stars{
+  color:yellow;
+  font-size:25px;
+}
+
+.versus{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:22px 5px;
+  font-size:18px;
+}
+
+.draftContent,.eventContent,.liveContent{
+  text-align:center;
+  padding:15px;
+}
+
+.players{
+  font-size:25px;
+  text-align:center;
+  padding:20px;
+}
+
+.teamContent{
+  padding:15px;
+}
+
+@media(max-width:700px){
+  .menuGrid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+  .career,.live{
+    grid-column:span 2;
+  }
+  .card{
+    min-height:160px;
+  }
+}
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -180,19 +332,112 @@ input,select{
 </div>
 
 <div id="menu">
-  <div class="logo">⚽ FOOTBALL WOOD27</div>
-  <div class="subtitle">SOCCER 27 • FOOTBALL 3D</div>
+ <div id="menu" class="newMenu">
 
-  <div class="modes">
-    <button class="mode" onclick="startGame('Carrière')">🏆 Carrière</button>
-    <button class="mode" onclick="startGame('Match amical')">⚽ Match amical</button>
-    <button class="mode" onclick="startGame('Entraînement')">🎯 Entraînement</button>
-    <button class="mode" onclick="startGame('Scénario')">🎬 Scénario</button>
-    <button class="mode" onclick="startGame('Équipe')">👕 Équipe</button>
-    <button class="mode" onclick="startGame('Transfert')">🔄 Transfert</button>
-    <button class="mode" onclick="startGame('Club')">🏟️ Club</button>
-    <button class="mode" onclick="startGame('Défi')">🔥 Défi</button>
+  <div class="topBar">
+    <button>⚙️</button>
+    <button>ℹ️</button>
+    <button>🎁 JETONS GRATUITS</button>
+    <div class="coins">💎 56</div>
+    <div class="coins">🪙 147</div>
+    <div class="profile">⚽ WOOD27</div>
   </div>
+
+  <div class="menuGrid">
+
+    <button class="card career" onclick="startGame('Carrière')">
+      <h2>🏆 CARRIÈRE</h2>
+      <div class="cardContent">
+        <div class="bigLogo">⚽<br>WOOD<br>FC</div>
+        <div>
+          <h1>WOOD FC</h1>
+          <div class="stars">★ ★ ★ ☆ ☆</div>
+          <p>Construisez votre équipe</p>
+          <p>Championnat • Coupe • Ligue</p>
+        </div>
+      </div>
+      <footer>DEVENEZ LE MEILLEUR CLUB DU MONDE</footer>
+    </button>
+
+    <button class="card scenario" onclick="startGame('Scénario')">
+      <h2>SCÉNARIO</h2>
+      <div class="versus">
+        <div>🔴 WOOD FC</div>
+        <strong>VS</strong>
+        <div>🔵 CPU</div>
+      </div>
+      <p>⚽ Jouez des scénarios spéciaux</p>
+    </button>
+
+    <button class="card draft" onclick="startGame('Défi')">
+      <h2>DREAM DRAFT</h2>
+      <div class="draftContent">
+        🏆<br>
+        <h2>CHOISIS TON ÉQUIPE</h2>
+        <p>Construis ton équipe de rêve</p>
+        <p>⚽ 🥇 🪙</p>
+      </div>
+    </button>
+
+    <button class="card live" onclick="startGame('Match amical')">
+      <h2>DREAM LEAGUE LIVE</h2>
+      <div class="liveContent">
+        <h1>⚽ WOOD27 LIVE</h1>
+        <h2>🏆 MATCHS EN LIGNE</h2>
+        <p>Affronte des équipes</p>
+        <p>Matchs disponibles</p>
+      </div>
+    </button>
+
+    <button class="card league" onclick="startGame('Carrière')">
+      <h2>ACTIONS DE PHASE DE LIGUE</h2>
+      <div class="players">
+        🟨 87&nbsp; ⚽ 85&nbsp; 🟨 90&nbsp; 🟨 82
+      </div>
+      <p>Joueurs vedettes</p>
+    </button>
+
+    <button class="card events" onclick="startGame('Défi')">
+      <h2>ÉVÉNEMENTS WOOD27</h2>
+      <div class="eventContent">
+        ⚽🔥
+        <h2>COUPE SPÉCIALE</h2>
+        <p>Participe aux événements</p>
+        <p>🏆 Récompenses</p>
+      </div>
+    </button>
+
+    <button class="card challenges" onclick="startGame('Défi')">
+      <h2>DÉFIS</h2>
+      <p>QUOTIDIEN • HEBDOMADAIRE</p>
+      <h1>🎯</h1>
+      <p>Défis et récompenses</p>
+    </button>
+
+    <button class="card team" onclick="startGame('Équipe')">
+      <h2>ÉQUIPE</h2>
+      <div class="teamContent">
+        <h1>WOOD FC</h1>
+        <p>👕 Gestion des joueurs</p>
+        <p>⚽ Formation</p>
+      </div>
+    </button>
+
+    <button class="card transfers" onclick="startGame('Transfert')">
+      <h2>TRANSFERTS</h2>
+      <h1>🔄</h1>
+      <p>Recrute de nouveaux joueurs</p>
+    </button>
+
+    <button class="card club" onclick="startGame('Club')">
+      <h2>MON CLUB</h2>
+      <h1>🏟️</h1>
+      <p>Stade • Personnalisation</p>
+      <p>Entraînement • Match amical</p>
+    </button>
+
+  </div>
+</div>
 
   <div class="settings">
     <h2>⚙️ Paramètres</h2>
