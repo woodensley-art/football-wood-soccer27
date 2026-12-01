@@ -1227,6 +1227,605 @@ window.addEventListener('resize',()=>{
   }
 });
 
+/* =====================================================
+   FWS27 - FOOTBALL WORLD SOCCER 27
+   MENU PARAMETRES COMPLET
+   MATCH / AFFICHAGE / SON / COMMANDES / AVANCE
+===================================================== */
+
+(function(){
+
+/* ---------- PARAMETRES DE BASE ---------- */
+
+const DEFAULTS = {
+  language: "Français",
+  difficulty: "Moyenne",
+  camera: "Ligne de touche",
+  cameraDistance: 70,
+  autoSlow: true,
+  quickSubs: true,
+  teamBoosts: true,
+  multiplayerChat: true,
+
+  graphics: "Élevée",
+  fps: "60",
+  shadows: true,
+  fullscreen: false,
+  landscape: true,
+
+  music: 70,
+  effects: 80,
+  crowd: 75,
+  commentator: true,
+
+  sensitivity: 65,
+  vibration: true,
+
+  notifications: true
+};
+
+let settings = {...DEFAULTS};
+
+try {
+  const saved = localStorage.getItem("FWS27_SETTINGS");
+  if(saved) settings = {...DEFAULTS,...JSON.parse(saved)};
+} catch(e) {
+  settings = {...DEFAULTS};
+}
+
+function save(){
+  try {
+    localStorage.setItem(
+      "FWS27_SETTINGS",
+      JSON.stringify(settings)
+    );
+  } catch(e) {}
+}
+
+/* ---------- DESIGN ---------- */
+
+const css = `
+#fws27-settings{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:999999;
+ background:rgba(0,5,20,.94);
+ overflow:auto;
+ font-family:Arial,sans-serif;
+ color:white;
+ padding:10px;
+}
+
+#fws27-settings *{
+ box-sizing:border-box;
+}
+
+.fws27-box{
+ max-width:1200px;
+ min-height:90vh;
+ margin:auto;
+ border:2px solid #55c9ff;
+ border-radius:12px;
+ background:linear-gradient(160deg,#17477d,#173b60,#08213f);
+ box-shadow:0 0 30px #008cff55;
+ overflow:hidden;
+}
+
+.fws27-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px;
+ background:linear-gradient(90deg,#0577e5,#00cfff);
+}
+
+.fws27-header h1{
+ margin:0;
+ font-size:clamp(18px,4vw,32px);
+ text-align:center;
+}
+
+.fws27-btn{
+ border:1px solid #75d3ff;
+ border-radius:7px;
+ background:linear-gradient(#267cc5,#074078);
+ color:white;
+ padding:10px 14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.fws27-tabs{
+ display:flex;
+ overflow-x:auto;
+ gap:5px;
+ padding:8px;
+ background:#102b4c;
+}
+
+.fws27-tabs button{
+ flex:1;
+ min-width:110px;
+ padding:12px 6px;
+ border:1px solid #58baff;
+ border-radius:6px;
+ background:#174979;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.fws27-tabs button.active{
+ background:linear-gradient(#00aaff,#0072dd);
+ box-shadow:0 0 10px #00aaff;
+}
+
+.fws27-content{
+ padding:10px;
+}
+
+.fws27-row{
+ display:grid;
+ grid-template-columns:minmax(120px,1fr) 45px minmax(120px,1fr);
+ gap:10px;
+ align-items:center;
+ padding:13px 10px;
+ border-bottom:1px solid #ffffff25;
+ background:#ffffff12;
+}
+
+.fws27-row:nth-child(even){
+ background:#ffffff20;
+}
+
+.fws27-label{
+ font-size:clamp(12px,2vw,18px);
+}
+
+.fws27-arrow{
+ text-align:center;
+ font-size:20px;
+}
+
+.fws27-value{
+ text-align:center;
+}
+
+.fws27-select{
+ width:100%;
+ padding:11px;
+ background:#123c65;
+ border:1px solid #65caff;
+ border-radius:6px;
+ color:white;
+ font-size:15px;
+}
+
+.fws27-toggle{
+ min-width:90px;
+ padding:10px;
+ border:1px solid #70caff;
+ border-radius:7px;
+ background:#164c7b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.fws27-toggle.on{
+ background:linear-gradient(90deg,#00a9ef,#00c6aa);
+ color:#032642;
+}
+
+.fws27-range{
+ width:100%;
+ accent-color:#00c7ff;
+}
+
+.fws27-number{
+ font-size:18px;
+ font-weight:bold;
+ color:#ffe447;
+ margin-top:5px;
+}
+
+.fws27-footer{
+ text-align:center;
+ padding:15px;
+}
+
+.fws27-finish{
+ padding:14px 35px;
+ background:linear-gradient(90deg,#00aaff,#00e1ff);
+ color:#052342;
+ border:0;
+ border-radius:8px;
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.fws27-section-title{
+ text-align:center;
+ color:#ffe447;
+ padding:12px;
+ font-size:20px;
+}
+
+.fws27-info{
+ padding:14px;
+ background:#0c2948;
+ border:1px solid #4dbaff;
+ border-radius:8px;
+ margin:10px;
+ line-height:1.6;
+}
+
+.fws27-small{
+ font-size:12px;
+ opacity:.8;
+}
+
+@media(max-width:600px){
+ #fws27-settings{padding:4px}
+ .fws27-row{
+  grid-template-columns:1fr 28px 1fr;
+  gap:5px;
+  padding:10px 5px;
+ }
+ .fws27-tabs button{
+  min-width:90px;
+  font-size:11px;
+ }
+ .fws27-select{
+  padding:8px;
+  font-size:12px;
+ }
+}
+`;
+
+const style = document.createElement("style");
+style.textContent = css;
+document.head.appendChild(style);
+
+/* ---------- CREATION DU MENU ---------- */
+
+const panel = document.createElement("div");
+panel.id = "fws27-settings";
+
+panel.innerHTML = `
+<div class="fws27-box">
+
+ <div class="fws27-header">
+  <button class="fws27-btn" onclick="FWS27.close()">⬅</button>
+  <h1>⚙️ FWS27 PARAMÈTRES</h1>
+  <button class="fws27-btn" onclick="FWS27.reset()">↻</button>
+ </div>
+
+ <div class="fws27-tabs">
+  <button data-tab="match" onclick="FWS27.tab('match')">⚽ MATCH</button>
+  <button data-tab="display" onclick="FWS27.tab('display')">🖥️ AFFICHAGE</button>
+  <button data-tab="sound" onclick="FWS27.tab('sound')">🔊 SON</button>
+  <button data-tab="controls" onclick="FWS27.tab('controls')">🎮 COMMANDES</button>
+  <button data-tab="advanced" onclick="FWS27.tab('advanced')">⚙️ AVANCÉ</button>
+ </div>
+
+ <div id="fws27-content" class="fws27-content"></div>
+
+ <div class="fws27-footer">
+  <button class="fws27-finish" onclick="FWS27.close()">
+   ✔ TERMINER
+  </button>
+ </div>
+
+</div>
+`;
+
+document.body.appendChild(panel);
+
+/* ---------- CREATION DES LIGNES ---------- */
+
+function selectRow(label,key,options){
+ return `
+ <div class="fws27-row">
+  <div class="fws27-label">${label}</div>
+  <div class="fws27-arrow">◀</div>
+  <div class="fws27-value">
+   <select class="fws27-select"
+    onchange="FWS27.change('${key}',this.value)">
+    ${options.map(v=>`
+      <option value="${v}" ${settings[key]===v?"selected":""}>
+       ${v}
+      </option>
+    `).join("")}
+   </select>
+  </div>
+ </div>`;
+}
+
+function toggleRow(label,key){
+ return `
+ <div class="fws27-row">
+  <div class="fws27-label">${label}</div>
+  <div class="fws27-arrow">◀</div>
+  <div class="fws27-value">
+   <button class="fws27-toggle ${settings[key]?"on":""}"
+    onclick="FWS27.toggle('${key}')">
+    ${settings[key]?"☑ OUI":"☐ NON"}
+   </button>
+  </div>
+ </div>`;
+}
+
+function rangeRow(label,key,min,max){
+ return `
+ <div class="fws27-row">
+  <div class="fws27-label">${label}</div>
+  <div class="fws27-arrow">◀</div>
+  <div class="fws27-value">
+   <input class="fws27-range"
+    type="range"
+    min="${min}"
+    max="${max}"
+    value="${settings[key]}"
+    oninput="FWS27.range('${key}',this.value)">
+   <div class="fws27-number" id="fws27-num-${key}">
+    ${settings[key]}%
+   </div>
+  </div>
+ </div>`;
+}
+
+/* ---------- ONGLET MATCH ---------- */
+
+function matchTab(){
+ return `
+ <div class="fws27-section-title">RÉGLAGES DU MATCH</div>
+
+ ${selectRow("LANGUE","language",
+ ["Français","English","Español"])}
+
+ ${selectRow("DIFFICULTÉ","difficulty",
+ ["Facile","Moyenne","Difficile","Expert"])}
+
+ ${selectRow("TYPE DE CAMÉRA","camera",
+ ["Ligne de touche","Diffusion","Pro","Derrière le but"])}
+
+ ${rangeRow("DISTANCE DE CAMÉRA","cameraDistance",30,100)}
+
+ ${toggleRow("RALENTI AUTOMATIQUE","autoSlow")}
+
+ ${toggleRow("REMPLACEMENTS RAPIDES","quickSubs")}
+
+ ${toggleRow("BOOSTS D'ÉQUIPE","teamBoosts")}
+
+ ${toggleRow("CHAT MULTIJOUEUR","multiplayerChat")}
+ `;
+}
+
+/* ---------- ONGLET AFFICHAGE ---------- */
+
+function displayTab(){
+ return `
+ <div class="fws27-section-title">AFFICHAGE ET GRAPHISMES</div>
+
+ ${selectRow("QUALITÉ GRAPHIQUE","graphics",
+ ["Faible","Moyenne","Élevée","Ultra"])}
+
+ ${selectRow("FRÉQUENCE FPS","fps",
+ ["30","60"])}
+
+ ${toggleRow("OMBRES","shadows")}
+
+ ${toggleRow("PLEIN ÉCRAN","fullscreen")}
+
+ ${toggleRow("MODE PAYSAGE","landscape")}
+
+ <div class="fws27-info">
+ Les paramètres graphiques seront appliqués au moteur
+ du jeu lorsqu'ils seront reliés au moteur 3D.
+ </div>
+ `;
+}
+
+/* ---------- ONGLET SON ---------- */
+
+function soundTab(){
+ return `
+ <div class="fws27-section-title">RÉGLAGES AUDIO</div>
+
+ ${rangeRow("MUSIQUE","music",0,100)}
+
+ ${rangeRow("EFFETS SONORES","effects",0,100)}
+
+ ${rangeRow("SON DU PUBLIC","crowd",0,100)}
+
+ ${toggleRow("COMMENTATEUR","commentator")}
+
+ <div class="fws27-info">
+ Volume : 0 % = silencieux, 100 % = maximum.
+ </div>
+ `;
+}
+
+/* ---------- ONGLET COMMANDES ---------- */
+
+function controlsTab(){
+ return `
+ <div class="fws27-section-title">COMMANDES DU MATCH</div>
+
+ ${rangeRow("SENSIBILITÉ","sensitivity",0,100)}
+
+ ${toggleRow("VIBRATIONS","vibration")}
+
+ <div class="fws27-info">
+ <h3>COMMANDES FWS27</h3>
+
+ <p>🅰️ A — Tirer / Tacler</p>
+
+ <p>🅱️ B — Passe / Marquer</p>
+
+ <p>© C — Lober / Changer de joueur</p>
+
+ <p>🕹️ Joystick — Déplacer le joueur</p>
+
+ <p>⌨️ Flèches — Déplacement au clavier</p>
+ </div>
+ `;
+}
+
+/* ---------- ONGLET AVANCÉ ---------- */
+
+function advancedTab(){
+ return `
+ <div class="fws27-section-title">PARAMÈTRES AVANCÉS</div>
+
+ ${toggleRow("NOTIFICATIONS","notifications")}
+
+ <div class="fws27-row">
+  <div class="fws27-label">SAUVEGARDE</div>
+  <div class="fws27-arrow">◀</div>
+  <div class="fws27-value">
+   <button class="fws27-btn" onclick="FWS27.save()">
+    💾 SAUVEGARDER
+   </button>
+  </div>
+ </div>
+
+ <div class="fws27-row">
+  <div class="fws27-label">RÉINITIALISATION</div>
+  <div class="fws27-arrow">◀</div>
+  <div class="fws27-value">
+   <button class="fws27-btn" onclick="FWS27.reset()">
+    ↻ RESET
+   </button>
+  </div>
+ </div>
+
+ <div class="fws27-info">
+ FWS27 FOOTBALL WORLD SOCCER 27<br>
+ Version paramètres 1.0<br>
+ Tous les paramètres sont sauvegardés dans ton navigateur.
+ </div>
+ `;
+}
+
+/* ---------- AFFICHER ONGLET ---------- */
+
+let currentTab="match";
+
+function render(tab){
+ currentTab=tab;
+
+ document.querySelectorAll("#fws27-settings .fws27-tabs button")
+ .forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.tab===tab);
+ });
+
+ const content=document.getElementById("fws27-content");
+
+ if(tab==="match")content.innerHTML=matchTab();
+ if(tab==="display")content.innerHTML=displayTab();
+ if(tab==="sound")content.innerHTML=soundTab();
+ if(tab==="controls")content.innerHTML=controlsTab();
+ if(tab==="advanced")content.innerHTML=advancedTab();
+}
+
+/* ---------- ACTIONS ---------- */
+
+function open(){
+ panel.style.display="block";
+ render("match");
+}
+
+function close(){
+ save();
+ panel.style.display="none";
+}
+
+function change(key,value){
+ settings[key]=value;
+ save();
+}
+
+function toggle(key){
+ settings[key]=!settings[key];
+ save();
+ render(currentTab);
+}
+
+function range(key,value){
+ settings[key]=Number(value);
+ save();
+
+ const number=document.getElementById("fws27-num-"+key);
+ if(number)number.textContent=value+"%";
+}
+
+function reset(){
+ settings={...DEFAULTS};
+ save();
+ render(currentTab);
+}
+
+function tab(name){
+ render(name);
+}
+
+/* ---------- BOUTON FLOTTANT ---------- */
+
+const gear=document.createElement("button");
+
+gear.innerHTML="⚙️";
+gear.title="Paramètres FWS27";
+
+gear.style.cssText=`
+position:fixed;
+top:15px;
+right:15px;
+z-index:99998;
+width:48px;
+height:48px;
+border-radius:10px;
+background:linear-gradient(#287fd0,#073c72);
+border:2px solid #60caff;
+color:white;
+font-size:24px;
+cursor:pointer;
+`;
+
+gear.onclick=open;
+document.body.appendChild(gear);
+
+/* ---------- EXPOSER ---------- */
+
+window.FWS27={
+ open,
+ close,
+ tab,
+ change,
+ toggle,
+ range,
+ reset,
+ save,
+ getSettings:function(){
+  return {...settings};
+ }
+};
+
+/* ESC POUR FERMER */
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape" && panel.style.display==="block"){
+  close();
+ }
+});
+
+console.log("FWS27 Settings chargé ⚙️");
+
+})();
+
 </script>
 
 </body>
