@@ -4,7 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FWS27 - Football World Soccer 27</title>
+/* ===== LOIS DU FOOTBALL ===== */
 
+#rulesPanel {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#020a16ee;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.rulesBox {
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+  background:linear-gradient(135deg,#102d56,#06172e);
+  border:2px solid #54c9ff;
+  border-radius:16px;
+  box-shadow:0 0 25px #007bff55;
+}
+
+.rulesBox h1 {
+  text-align:center;
+  color:#ffdf45;
+  font-size:clamp(23px,4vw,36px);
+  margin:15px 0;
+}
+
+.rulesBox > p {
+  text-align:center;
+  color:#b9e7ff;
+  margin-bottom:20px;
+}
+
+.rulesClose {
+  float:right;
+  background:#c52838;
+  padding:10px 15px;
+  border-radius:8px;
+  font-size:18px;
+}
+
+.ruleCard {
+  background:#15365e;
+  border:1px solid #469de0;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+
+.ruleCard h3 {
+  color:#ffdf45;
+  margin-bottom:8px;
+  font-size:19px;
+}
+
+.ruleCard p {
+  color:white;
+  line-height:1.6;
+}
+
+.ruleCard:hover {
+  background:#1c4777;
+}
 <style>
 * {
   box-sizing: border-box;
@@ -410,7 +474,11 @@ button {
 
   </div>
 
-  <div class="grid">
+  <div class="grid"><button class="tile gold" onclick="showRules()">
+  <h2>📖 LES 17 LOIS</h2>
+  <p>Apprends toutes les règles officielles du football.</p>
+  <span class="art">📚</span>
+</button>
 
     <button class="tile red" onclick="startGame('Carrière')">
       <h2>🏆 CARRIÈRE</h2>
@@ -517,7 +585,18 @@ button {
   </div>
 
 </div>
+<div id="rulesPanel">
+  <div class="rulesBox">
 
+    <button class="rulesClose" onclick="hideRules()">✖</button>
+
+    <h1>📖 LES 17 LOIS DU FOOTBALL</h1>
+    <p>Les règles officielles du football expliquées simplement.</p>
+
+    <div id="rulesList"></div>
+
+  </div>
+</div>
 <!-- ===== MATCH ===== -->
 
 <div id="match">
@@ -566,7 +645,71 @@ button {
 <!-- ===== 3D ENGINE ===== -->
 
 <script type="module">
+/* ===== LOIS DU FOOTBALL ===== */
 
+#rulesPanel {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#020a16ee;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.rulesBox {
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+  background:linear-gradient(135deg,#102d56,#06172e);
+  border:2px solid #54c9ff;
+  border-radius:16px;
+  box-shadow:0 0 25px #007bff55;
+}
+
+.rulesBox h1 {
+  text-align:center;
+  color:#ffdf45;
+  font-size:clamp(23px,4vw,36px);
+  margin:15px 0;
+}
+
+.rulesBox > p {
+  text-align:center;
+  color:#b9e7ff;
+  margin-bottom:20px;
+}
+
+.rulesClose {
+  float:right;
+  background:#c52838;
+  padding:10px 15px;
+  border-radius:8px;
+  font-size:18px;
+}
+
+.ruleCard {
+  background:#15365e;
+  border:1px solid #469de0;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+
+.ruleCard h3 {
+  color:#ffdf45;
+  margin-bottom:8px;
+  font-size:19px;
+}
+
+.ruleCard p {
+  color:white;
+  line-height:1.6;
+}
+
+.ruleCard:hover {
+  background:#1c4777;
+}
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
