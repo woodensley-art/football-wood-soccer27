@@ -4,157 +4,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>FOOTBALL WOOD SOCCER27</title>
-.newMenu{
+/* ===== FWS27 OFFICIAL MENU ===== */
+
+.fws-menu{
+  display:block!important;
+  overflow:auto!important;
   background:
-    radial-gradient(circle at top,#255c9a,#081b38 60%,#061226);
+    radial-gradient(circle at 50% 20%,#174b96,#06152f 75%);
   padding:0!important;
   text-align:left!important;
   color:white;
+  min-height:100vh;
 }
 
-.topBar{
+.fws-top{
   height:65px;
-  background:linear-gradient(#274d83,#102443);
   display:flex;
   align-items:center;
   justify-content:space-around;
   gap:8px;
-  padding:6px;
+  padding:8px;
+  background:linear-gradient(180deg,#204b86,#102546);
+  border-bottom:2px solid #49c7ff;
 }
 
-.topBar button{
-  padding:9px;
-  background:#254a7d;
+.fws-brand{
+  color:#ffd94a;
+  font-size:24px;
+  font-weight:1000;
+  text-shadow:0 0 12px #168fff;
 }
 
-.coins{
-  background:#148bc8;
+.fws-top button{
   padding:10px;
+  background:#17477f;
+  border:1px solid #58caff;
+}
+
+.fws-money{
+  background:linear-gradient(135deg,#087dc4,#153c87);
+  padding:10px 15px;
+  border:1px solid #65cfff;
   border-radius:8px;
   font-weight:bold;
 }
 
-.profile{
-  font-weight:bold;
+.fws-profile{
+  background:#173665;
   padding:10px;
+  border-radius:8px;
 }
 
-.menuGrid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  grid-template-rows:220px 220px 200px;
-  gap:12px;
-  padding:15px;
-}
-
-.card{
-  position:relative;
-  overflow:hidden;
-  padding:0;
-  text-align:left;
-  border:3px solid #91b7da;
-  border-radius:6px;
-  background:linear-gradient(135deg,#23619a,#477fa8);
-  color:white;
-}
-
-.card h2{
-  font-size:clamp(15px,2vw,26px);
-  padding:8px;
-  background:#174a83;
-}
-
-.card p{
-  padding:5px;
-}
-
-.card footer{
-  position:absolute;
-  bottom:0;
-  width:100%;
-  background:#164b79;
-  padding:8px;
+.fws-hero{
   text-align:center;
-  font-size:12px;
+  padding:25px 10px 30px;
+  background:
+    radial-gradient(circle,#2168b9,#06152c);
 }
 
-.career{background:linear-gradient(135deg,#3984b2,#153e70)}
-.career h2{background:#cf1726}
+.fws-globe{
+  font-size:65px;
+  filter:drop-shadow(0 0 15px #28aaff);
+}
 
-.scenario{background:linear-gradient(135deg,#00b5ed,#0873bc)}
-.scenario h2{background:#008bd0}
+.fws-title{
+  font-size:clamp(24px,5vw,48px);
+  font-weight:1000;
+  color:white;
+  text-shadow:0 0 15px #00aaff;
+}
 
-.draft{background:linear-gradient(135deg,#ba641d,#663515)}
-.draft h2{background:#a64b17}
+.fws-subtitle{
+  font-weight:bold;
+  color:#ffdb48;
+  letter-spacing:4px;
+  margin-top:8px;
+}
 
-.live{background:linear-gradient(135deg,#08a5ed,#1763bb)}
-.live h2{background:#0075d4}
-
-.league{background:linear-gradient(135deg,#00b9e8,#0083c9)}
-.league h2{background:#0088ca}
-
-.events{background:linear-gradient(135deg,#a21bba,#61118e)}
-.events h2{background:#8916a8}
-
-.challenges{background:linear-gradient(135deg,#172f60,#34548a)}
-.team{background:linear-gradient(135deg,#10234c,#2a4a79)}
-.transfers{background:linear-gradient(135deg,#04b5d6,#0874aa)}
-.club{background:linear-gradient(135deg,#203d69,#101f43)}
-
-.cardContent{
-  display:flex;
-  align-items:center;
-  gap:20px;
+.fws-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
   padding:12px;
 }
 
-.bigLogo{
-  font-size:45px;
-  font-weight:900;
+.fws-card{
+  min-height:170px;
+  position:relative;
+  overflow:hidden;
+  border:2px solid #70caff;
+  border-radius:12px;
+  padding:12px;
+  text-align:left;
+  box-shadow:0 4px 15px #0008;
+  transition:transform .15s;
+}
+
+.fws-card:active{
+  transform:scale(.96);
+}
+
+.fws-card h2{
+  font-size:clamp(14px,2vw,23px);
+  margin-bottom:8px;
+}
+
+.fws-card p{
+  font-size:clamp(12px,1.5vw,17px);
+  color:#fff;
+}
+
+.fws-card span{
+  position:absolute;
+  right:10px;
+  bottom:0;
+  font-size:55px;
+  opacity:.8;
+}
+
+.red{
+  background:linear-gradient(135deg,#e52338,#6b1121);
+}
+
+.blue{
+  background:linear-gradient(135deg,#1477e8,#10316b);
+}
+
+.purple{
+  background:linear-gradient(135deg,#9239e5,#39166f);
+}
+
+.cyan{
+  background:linear-gradient(135deg,#00bde9,#07528d);
+}
+
+.gold{
+  background:linear-gradient(135deg,#df9a20,#77420a);
+}
+
+.green{
+  background:linear-gradient(135deg,#12a960,#075832);
+}
+
+.orange{
+  background:linear-gradient(135deg,#ff8a24,#943c0b);
+}
+
+.stadium{
+  background:linear-gradient(135deg,#305e9c,#102344);
+}
+
+.fws-footer{
   text-align:center;
-  background:#0860a8;
-  padding:10px;
-  border-radius:10px;
+  padding:20px;
+  color:#83caff;
+  font-weight:bold;
 }
 
-.stars{
-  color:yellow;
-  font-size:25px;
-}
-
-.versus{
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  padding:22px 5px;
-  font-size:18px;
-}
-
-.draftContent,.eventContent,.liveContent{
-  text-align:center;
-  padding:15px;
-}
-
-.players{
-  font-size:25px;
-  text-align:center;
+.fws-menu .settings{
+  margin:20px auto;
+  max-width:450px;
+  background:#102a50;
+  border:1px solid #328dd8;
+  border-radius:15px;
   padding:20px;
 }
 
-.teamContent{
-  padding:15px;
+.fws-menu .settings h2{
+  margin-bottom:15px;
+  text-align:center;
 }
 
-@media(max-width:700px){
-  .menuGrid{
-    grid-template-columns:1fr 1fr;
-    grid-template-rows:auto;
+.fws-menu .settings label{
+  display:block;
+  margin:15px 0;
+}
+
+.fws-menu .settings input,
+.fws-menu .settings select{
+  width:100%;
+  margin-top:8px;
+}
+
+/* écran plus petit */
+
+@media(max-width:750px){
+  .fws-grid{
+    grid-template-columns:repeat(2,1fr);
   }
-  .career,.live{
-    grid-column:span 2;
+
+  .fws-card{
+    min-height:145px;
   }
-  .card{
-    min-height:160px;
+
+  .fws-top{
+    flex-wrap:wrap;
+    height:auto;
+  }
+}
+
+@media(max-width:420px){
+  .fws-grid{
+    grid-template-columns:1fr;
   }
 }
 <style>
@@ -332,16 +383,120 @@ input,select{
 </div>
 
 <div id="menu">
- <div id="menu" class="newMenu">
+ <div id="menu" class="fws-menu">
 
-  <div class="topBar">
-    <button>⚙️</button>
-    <button>ℹ️</button>
-    <button>🎁 JETONS GRATUITS</button>
-    <div class="coins">💎 56</div>
-    <div class="coins">🪙 147</div>
-    <div class="profile">⚽ WOOD27</div>
+  <header class="fws-top">
+    <div class="fws-brand">⚽ FWS27</div>
+
+    <button onclick="document.querySelector('.settings').scrollIntoView()">
+      ⚙️
+    </button>
+
+    <div class="fws-money">💎 56</div>
+    <div class="fws-money">🪙 147</div>
+
+    <div class="fws-profile">👤 WOOD</div>
+  </header>
+
+  <section class="fws-hero">
+    <div class="fws-globe">🌍</div>
+    <div class="fws-title">FOOTBALL WORLD SOCCER 27</div>
+    <div class="fws-subtitle">THE WORLD OF FOOTBALL</div>
+  </section>
+
+  <section class="fws-grid">
+
+    <button class="fws-card red" onclick="startGame('Carrière')">
+      <h2>🏆 CARRIÈRE</h2>
+      <p>Construis ta légende</p>
+      <span>⚽</span>
+    </button>
+
+    <button class="fws-card blue" onclick="startGame('Match amical')">
+      <h2>⚽ MATCH AMICAL</h2>
+      <p>Joue un match libre</p>
+      <span>🏟️</span>
+    </button>
+
+    <button class="fws-card purple" onclick="startGame('Défi')">
+      <h2>⭐ DREAM DRAFT</h2>
+      <p>Choisis ton équipe</p>
+      <span>🏆</span>
+    </button>
+
+    <button class="fws-card cyan" onclick="startGame('Match amical')">
+      <h2>🌍 DREAM LEAGUE LIVE</h2>
+      <p>Mode Live</p>
+      <span>⚽</span>
+    </button>
+
+    <button class="fws-card gold" onclick="startGame('Transfert')">
+      <h2>🔄 TRANSFERTS</h2>
+      <p>Recrute de nouveaux joueurs</p>
+      <span>👕</span>
+    </button>
+
+    <button class="fws-card green" onclick="startGame('Équipe')">
+      <h2>👕 ÉQUIPE</h2>
+      <p>Gère tes joueurs</p>
+      <span>🥇</span>
+    </button>
+
+    <button class="fws-card orange" onclick="startGame('Défi')">
+      <h2>🔥 DÉFIS</h2>
+      <p>Relève les défis</p>
+      <span>🏅</span>
+    </button>
+
+    <button class="fws-card stadium" onclick="startGame('Club')">
+      <h2>🏟️ MON CLUB</h2>
+      <p>Personnalise ton club</p>
+      <span>⚽</span>
+    </button>
+
+    <button class="fws-card purple" onclick="startGame('Scénario')">
+      <h2>🎮 ÉVÉNEMENTS</h2>
+      <p>Participe aux événements</p>
+      <span>🏆</span>
+    </button>
+
+    <button class="fws-card cyan" onclick="startGame('Entraînement')">
+      <h2>🎯 ENTRAÎNEMENT</h2>
+      <p>Améliore tes compétences</p>
+      <span>⚽</span>
+    </button>
+
+  </section>
+
+  <div class="fws-footer">
+    FWS27 • FOOTBALL WORLD SOCCER 27
   </div>
+
+  <div class="settings">
+    <h2>⚙️ PARAMÈTRES</h2>
+
+    <label>Vitesse des joueurs
+      <input id="speed" type="range" min="4" max="12" value="7">
+    </label>
+
+    <label>Distance caméra
+      <input id="camera" type="range" min="12" max="28" value="20">
+    </label>
+
+    <label>Graphismes
+      <select id="quality">
+        <option value="low">Faibles</option>
+        <option value="medium" selected>Moyens</option>
+        <option value="high">Élevés</option>
+      </select>
+    </label>
+
+    <button onclick="toggleSound()" id="soundBtn">
+      🔊 Son : activé
+    </button>
+  </div>
+
+</div>
 
   <div class="menuGrid">
 
